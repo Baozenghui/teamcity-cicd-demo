@@ -1,0 +1,15 @@
+{
+  "name": "teamcity-node-demo",
+  "version": "1.0.0",
+  "description": "TeamCity Node Demo - express server with /user endpoint (aligns with reference video)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "morgan": "^1.10.0"
+  }
+}
