@@ -50,3 +50,5 @@ node server.js 8080 dist   # 本地预览 http://127.0.0.1:8080
 3. 若用本仓库的 Kotlin DSL：Administration | Configs Repository → 指向本仓库
 
 详细步骤见 TeamCity 操作手册。
+
+<!-- trigger test 1796992469 -->
