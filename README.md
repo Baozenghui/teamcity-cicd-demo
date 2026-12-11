@@ -38,6 +38,19 @@ node server.js 8080 dist   # 本地预览 http://127.0.0.1:8080
 | Test | `node test.js` | 校验产物存在且内容正确 |
 | Deploy | — | 列出并归档 `dist/` |
 
+另有第二套配置 **CI-Docker（构建镜像并部署）**，与参考视频 4 步对齐：
+
+| 步骤 | 命令 | 作用 |
+|---|---|---|
+| Build | `node build.js` | 同上 |
+| Test | `node test.js` | 同上 |
+| Docker Build | `docker build -t tc-demo:latest .` | 多阶段 Dockerfile，镜像内先跑 build+test |
+| Docker Run | `docker run -d -p 8080:8080 --name tc-demo tc-demo:latest` | 起容器，`http://localhost:8080` 即站点 |
+
+> 注意：Docker Desktop 为用户级安装时 docker.exe 不在 PATH，构建步骤里需写完整路径
+> （服务器生效配置已处理；DSL 里通过 `%env.DOCKER_EXE%` 参数引用）。
+> 实测：`CI-Docker #2 SUCCESS`，容器运行中，`GET http://localhost:8080/` 200。
+
 ## 触发方式
 
 - **自动**：`main` 分支任意 push 触发（VCS trigger）

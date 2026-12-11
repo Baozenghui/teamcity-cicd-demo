@@ -111,4 +111,65 @@ project {
             }
         }
     })
+
+    buildType(BuildType {
+        id("CI_Docker")
+        name = "CI-Docker（构建镜像并部署）"
+        description = "对齐参考视频 4 步：build -> test -> docker build -> docker run -p 8080:8080"
+
+        // 与服务器生效配置一致：Docker Desktop 为用户级安装，docker.exe 不在 PATH，
+        // 构建步骤必须用完整路径（裸 docker 会报「不是内部或外部命令」）。
+        params {
+            param("env.DOCKER_EXE", """C:\Users\16067\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe""")
+        }
+
+        // ---- 触发器：与 CI 相同，push 即跑 ----
+        triggers {
+            trigger {
+                id("githubPushDocker")
+                name = "GitHub push 触发"
+                enabled = true
+                useVcsTrigger {
+                    branchFilter = "+:refs/heads/*"
+                    triggerBuild = ALWAYS
+                    triggerBranch = ANY_BRANCH
+                }
+            }
+        }
+
+        // ---- 构建步骤：与视频一一对应的 4 步 ----
+        settings {
+            buildStep {
+                id("build")
+                name = "Build"
+                type = "simpleRunner"
+                scriptContent = "node build.js"
+                workingDir = "%teamcity.build.checkoutDir%"
+            }
+
+            buildStep {
+                id("test")
+                name = "Test"
+                type = "simpleRunner"
+                scriptContent = "node test.js"
+                workingDir = "%teamcity.build.checkoutDir%"
+            }
+
+            buildStep {
+                id("docker-build")
+                name = "Docker Build"
+                type = "simpleRunner"
+                scriptContent = """"%env.DOCKER_EXE%" build -t tc-demo:latest ."""
+                workingDir = "%teamcity.build.checkoutDir%"
+            }
+
+            buildStep {
+                id("docker-run")
+                name = "Docker Run"
+                type = "simpleRunner"
+                scriptContent = """"%env.DOCKER_EXE%" rm -f tc-demo 2>nul & "%env.DOCKER_EXE%" run -d -p 8080:8080 --name tc-demo tc-demo:latest"""
+                workingDir = "%teamcity.build.checkoutDir%"
+            }
+        }
+    })
 }
