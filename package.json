@@ -1,0 +1,11 @@
+{
+  "name": "teamcity-cicd-demo",
+  "version": "1.0.0",
+  "description": "TeamCity CI/CD pipeline demo - static site built by TeamCity",
+  "private": false,
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test.js",
+    "start": "node server.js"
+  }
+}

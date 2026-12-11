@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeamCity CI/CD Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="tag">CI/CD</p>
+    <h1>TeamCity 流水线演示站</h1>
+    <p class="sub">这个页面由 TeamCity 从源码构建生成，用于验证 CI/CD 全链路是否通畅。</p>
+  </header>
+
+  <section class="card">
+    <h2>流水线阶段</h2>
+    <ol class="steps">
+      <li><b>Checkout</b><span>从 GitHub 拉取代码到 agent 工作目录</span></li>
+      <li><b>Build</b><span>执行 node build.js，把 src/ 产出到 dist/</span></li>
+      <li><b>Test</b><span>执行 node test.js 做冒烟校验</span></li>
+      <li><b>Deploy</b><span>把 dist/ 作为构建产物归档</span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>本次构建</h2>
+    <table class="meta" id="meta">
+      <tr><th>构建号</th><td id="bn">-</td></tr>
+      <tr><th>提交</th><td id="rev">-</td></tr>
+      <tr><th>时间</th><td id="at">-</td></tr>
+    </table>
+  </section>
+
+  <footer class="foot">
+    <span>TeamCity CI/CD Demo</span>
+  </footer>
+</main>
+<script src="main.js"></script>
+</body>
+</html>

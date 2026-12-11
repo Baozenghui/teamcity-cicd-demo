@@ -1,0 +1,40 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --line: #262b35;
+  --txt: #e6e8ee;
+  --dim: #9aa3b2;
+  --accent: #4c8dff;
+  --ok: #3fb950;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font: 15px/1.65 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 56px 24px 72px; }
+.hero .tag {
+  display: inline-block; margin: 0 0 14px; padding: 3px 10px;
+  border: 1px solid var(--accent); border-radius: 4px;
+  color: var(--accent); font-size: 12px; letter-spacing: .12em;
+}
+.hero h1 { margin: 0 0 10px; font-size: 34px; font-weight: 600; letter-spacing: -.01em; }
+.hero .sub { margin: 0; color: var(--dim); font-size: 16px; }
+.card {
+  margin-top: 28px; padding: 22px 24px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+}
+.card h2 { margin: 0 0 16px; font-size: 15px; font-weight: 600; color: var(--dim);
+  text-transform: uppercase; letter-spacing: .08em; }
+.steps { margin: 0; padding-left: 20px; }
+.steps li { margin-bottom: 10px; }
+.steps b { display: inline-block; min-width: 88px; }
+.steps span { color: var(--dim); }
+.meta { width: 100%; border-collapse: collapse; }
+.meta th, .meta td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.meta th { width: 120px; color: var(--dim); font-weight: 500; }
+.meta tr:last-child th, .meta tr:last-child td { border-bottom: 0; }
+.foot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line);
+  color: var(--dim); font-size: 13px; }
