@@ -2,6 +2,8 @@
 
 由 TeamCity 驱动的最小可运行 CI/CD 流水线：从 GitHub 拉代码 → 构建 → 测试 → 归档产物。
 
+> **⚠️ AI / 新接手者必读**：动手前先读 [`docs/OPERATIONS.md`](docs/OPERATIONS.md) —— 里面记录了从零搭起这套流水线踩过的**所有坑**（Docker 用户级安装、env.PATH 隐式要求、VCS scope、token 轮换等 19 条）和**每处改动的原因**，读完再动手能少走 80% 弯路。
+
 ## 目录结构
 
 ```
