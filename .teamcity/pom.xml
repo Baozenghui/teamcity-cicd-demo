@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TeamCity Kotlin DSL 本地校验入口。
+
+  用法（需要本机有 Maven + JDK 17）：
+      cd .teamcity && mvn teamcity-configs:generate
+
+  作用：编译 settings.kts 并在 target/generated-configs/ 生成 XML，
+  编译错误 / 栈轨迹即表示 DSL 有问题。这是 push 前最便宜的语法校验，
+  比"推到服务器等它报错"快得多。
+
+  参考：https://www.jetbrains.com/help/teamcity/kotlin-dsl.html
+        youtrack SUPPORT-A-1977 (Testing TeamCity settings before pushing)
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.jetbrains.teamcity</groupId>
+        <artifactId>configs-dsl-kotlin-parent</artifactId>
+        <version>2026.2</version>
+    </parent>
+
+    <artifactId>teamcity-cicd-demo-configs</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+</project>

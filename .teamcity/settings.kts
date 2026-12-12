@@ -31,20 +31,6 @@ project {
         // ---- 构建设置 ----
         settings {
             buildStep {
-                id("checkout")
-                name = "Checkout"
-                type = "simpleRunner"
-                scriptContent = """
-                    echo "== Checkout =="
-                    echo "工作目录: %teamcity.build.checkoutDir%"
-                    echo "VCS 版本: %build.vcs.number% (%build.vcs.revision%)"
-                """.trimIndent()
-                executionMode = BuildStep.ExecutionMode.ALWAYS
-                runnerType = "stepRunner"
-                runAlways = true
-            }
-
-            buildStep {
                 id("build")
                 name = "Build"
                 type = "simpleRunner"
@@ -96,18 +82,6 @@ project {
                 name = "dist"
                 type = "dir"
                 path = "%teamcity.build.checkoutDir%/dist"
-            }
-        }
-
-        // ---- 失败处理 ----
-        failureConditions {
-            executionMode = BuildStep.ExecutionMode.ALWAYS
-            failBuildOnFailure = true
-            onFailure {
-                stepName = "CI"
-                condition = BuildStep.BuildCondition.FAILURE
-                buildType = "CI"
-                text = "CI 流水线失败，请检查构建日志"
             }
         }
     })
@@ -183,6 +157,13 @@ project {
             name = "Build"
             description = "npm install & node server.js（对齐参考视频的 Node Demo）"
 
+            // node/npm 完整路径参数化（agent PATH 无 node 目录，必须写完整路径；
+            // 抽成参数后换机器只改这里，不用动步骤）
+            params {
+                param("env.NODE_EXE", """C:\Users\16067\.workbuddy\binaries\node\versions\22.22.2-3\node.exe""")
+                param("env.NPM_CLI", """C:\Users\16067\.workbuddy\binaries\node\versions\22.22.2-3\node_modules\npm\bin\npm-cli.js""")
+            }
+
             // VCS root：服务器上为独立 root（TeamcityNodeDemo_GitHubTeamcityCicdDemo），
             // checkout rules `+:demo-node => .`（只检出 demo-node 子目录映射为根）
             vcs {
@@ -208,10 +189,7 @@ project {
                     id("npm-install")
                     name = "npm install"
                     type = "simpleRunner"
-                    // node.exe 完整路径（agent PATH 无 node 目录）
-                    scriptContent = """
-                        "C:\Users\16067\.workbuddy\binaries\node\versions\22.22.2-3\node.exe" "C:\Users\16067\.workbuddy\binaries\node\versions\22.22.2-3\node_modules\npm\bin\npm-cli.js" install --no-audit --no-fund
-                    """.trimIndent()
+                    scriptContent = """"%env.NODE_EXE%" "%env.NPM_CLI%" install --no-audit --no-fund"""
                     workingDir = "%teamcity.build.checkoutDir%"
                 }
 
@@ -221,7 +199,7 @@ project {
                     type = "simpleRunner"
                     // 后台起服务后 curl 验证 /user（服务长驻，不能阻塞构建）
                     scriptContent = """
-                        start /b "" "C:\Users\16067\.workbuddy\binaries\node\versions\22.22.2-3\node.exe" server.js
+                        start /b "" "%env.NODE_EXE%" server.js
                         ping -n 3 127.0.0.1 >nul
                         curl -s -X GET http://localhost:3000/user
                     """.trimIndent()
@@ -229,5 +207,5 @@ project {
                 }
             }
         })
-    })
+    }
 }
