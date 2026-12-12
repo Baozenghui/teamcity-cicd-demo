@@ -172,4 +172,62 @@ project {
             }
         }
     })
+
+    subProject {
+        id("TeamcityNodeDemo")
+        name = "Teamcity Node Demo"
+        description = "对齐参考视频 18:00-21:36：express /user 接口，npm install + start"
+
+        buildType(BuildType {
+            id("TeamcityNodeDemo_Build")
+            name = "Build"
+            description = "npm install & node server.js（对齐参考视频的 Node Demo）"
+
+            // VCS root：服务器上为独立 root（TeamcityNodeDemo_GitHubTeamcityCicdDemo），
+            // checkout rules `+:demo-node => .`（只检出 demo-node 子目录映射为根）
+            vcs {
+                root(AbsoluteId("TeamcityNodeDemo_GitHubTeamcityCicdDemo"))
+                checkoutRules = "+:demo-node => ."
+            }
+
+            triggers {
+                trigger {
+                    id("githubPushNodeDemo")
+                    name = "GitHub push 触发"
+                    enabled = true
+                    useVcsTrigger {
+                        branchFilter = "+:refs/heads/*"
+                        triggerBuild = ALWAYS
+                        triggerBranch = ANY_BRANCH
+                    }
+                }
+            }
+
+            settings {
+                buildStep {
+                    id("npm-install")
+                    name = "npm install"
+                    type = "simpleRunner"
+                    // node.exe 完整路径（agent PATH 无 node 目录）
+                    scriptContent = """
+                        "C:\Users\16067\.workbuddy\binaries\node\versions\22.22.2-3\node.exe" "C:\Users\16067\.workbuddy\binaries\node\versions\22.22.2-3\node_modules\npm\bin\npm-cli.js" install --no-audit --no-fund
+                    """.trimIndent()
+                    workingDir = "%teamcity.build.checkoutDir%"
+                }
+
+                buildStep {
+                    id("start")
+                    name = "start"
+                    type = "simpleRunner"
+                    // 后台起服务后 curl 验证 /user（服务长驻，不能阻塞构建）
+                    scriptContent = """
+                        start /b "" "C:\Users\16067\.workbuddy\binaries\node\versions\22.22.2-3\node.exe" server.js
+                        ping -n 3 127.0.0.1 >nul
+                        curl -s -X GET http://localhost:3000/user
+                    """.trimIndent()
+                    workingDir = "%teamcity.build.checkoutDir%"
+                }
+            }
+        })
+    })
 }
